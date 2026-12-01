@@ -1,9 +1,14 @@
 name: check-wave
 
-# Checks the Wave articles (docs/wave/): fails on pages missing from nav, broken links, and links to missing headings.
-# Warnings from other pages (WavePro, Aqua, ...) do not fail it (see scripts/wave/check.py).
+# Checks the Wave articles (docs/wave/):
+#   check       - fails on pages missing from nav, broken links, and links to missing headings.
+#                 Warnings from other pages (WavePro, Aqua, ...) do not fail it (see scripts/wave/check.py).
+#   screenshots - fails when the images used by the articles and scripts/wave/screenshots/shots.json disagree.
+#   new-pages   - fails when a PR adds a Wave article without the `new-page` label.
 on:
   pull_request:
+    # labeled / unlabeled: re-run new-pages when the `new-page` label is added or removed
+    types: [opened, synchronize, reopened, labeled, unlabeled]
   push:
     branches: [main]
 
@@ -25,3 +30,37 @@ jobs:
         run: |
           set -o pipefail
           mkdocs build -d "$RUNNER_TEMP/site" 2>&1 | python3 scripts/wave/check.py
+
+  screenshots:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Node only; check.mjs needs no packages
+      - run: node scripts/wave/screenshots/check.mjs
+
+  # New articles are allowed only for a new user goal (not for a new screen or feature).
+  # The PR must carry the `new-page` label and explain in its body why no existing article fits.
+  new-pages:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: List Wave articles added by this PR
+        id: added
+        env:
+          BASE_REF: ${{ github.base_ref }}
+        run: |
+          git diff --name-only --diff-filter=A "origin/$BASE_REF...HEAD" -- 'docs/wave/*.md' > added.txt || true
+          echo "count=$(wc -l < added.txt | tr -d ' ')" >> "$GITHUB_OUTPUT"
+          cat added.txt
+      - name: Require the new-page label
+        if: steps.added.outputs.count != '0'
+        env:
+          LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
+        run: |
+          case ",$LABELS," in
+            *,new-page,*) echo "new-page ラベルあり" ;;
+            *) echo "::error::新しい Wave の記事が含まれていますが new-page ラベルがありません。既存記事に入らない理由を PR 本文に書き、ラベルを付けてください。"; exit 1 ;;
+          esac
