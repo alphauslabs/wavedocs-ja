@@ -44,5 +44,6 @@ Wave は、クラウド（AWS / Google Cloud など）の利用料金を**見て
 ## 次に読む
 
 * [自分のアカウントを守る・表示言語を変える](secure-my-account.md) —— どなたも最初に一度
+* [対応しているブラウザ](supported-browsers.md) —— 画面が正しく出ないとき
 * [コストを管理する](../tasks/README.md) —— コストを見る・分ける・予算で見守る方はこちら
 * [管理者が最初にやること](../admin/first-steps.md) —— 導入した管理者の方はこちら
