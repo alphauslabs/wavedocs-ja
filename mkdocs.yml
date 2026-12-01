@@ -50,6 +50,7 @@ nav:
         - "wave/getting-started/README.md"
         - "wave/getting-started/what-is-wave.md"
         - "wave/getting-started/secure-my-account.md"
+        - "wave/getting-started/supported-browsers.md"
       - "コストを管理する":
         - "wave/tasks/README.md"
         - "wave/tasks/understand-overall-cost.md"
