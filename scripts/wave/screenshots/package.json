@@ -1,0 +1,12 @@
+{
+  "name": "wave-screenshots",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "shots": "node take.mjs",
+    "shots:check": "node check.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

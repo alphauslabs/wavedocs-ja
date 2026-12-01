@@ -1,0 +1,403 @@
+{
+  "$comment": "How to take each screenshot used by the Wave articles. `pnpm shots` (in this folder) reads it and overwrites the images. `file` is relative to docs/wave/. Articles reference images normally (![alt](../assets/x.png)); check.mjs verifies that every referenced image is defined here and every definition is referenced.",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "deviceScaleFactor": 1,
+  "targets": {
+    "$comment": "Apps to capture: each wave-apps MFE's standalone harness (fixtures, no login). Base URLs can be overridden with environment variables (e.g. SHOTS_DASHBOARD_URL).",
+    "dashboard": {
+      "env": "SHOTS_DASHBOARD_URL",
+      "default": "http://localhost:4620"
+    },
+    "usage-reports": {
+      "env": "SHOTS_USAGE_REPORTS_URL",
+      "default": "http://localhost:4120/usage-reports"
+    },
+    "billing": {
+      "env": "SHOTS_BILLING_URL",
+      "default": "http://localhost:4520/adjustments"
+    },
+    "access": {
+      "env": "SHOTS_ACCESS_URL",
+      "default": "http://localhost:4720"
+    },
+    "preferences": {
+      "env": "SHOTS_PREFERENCES_URL",
+      "default": "http://localhost:4420/preferences"
+    }
+  },
+  "shots": [
+    {
+      "file": "assets/dashboard-overview.png",
+      "target": "dashboard",
+      "path": "/dashboard?fixture=ready",
+      "selector": ".dashboard-page",
+      "waitFor": ".dashboard-page",
+      "alt": "ダッシュボード。重要なお知らせ、お知らせ、今月のコスト、コストセンターの管理下にあるコストとアカウント、コストセンター別 予算の消化状況、期限が近い予約割引のカードが並ぶ"
+    },
+    {
+      "file": "assets/cost-center-tabs.png",
+      "target": "usage-reports",
+      "path": "/cost-centers?entity=group:grp-1&tab=overview",
+      "waitFor": "[role=tablist]",
+      "alt": "コストセンターを選んだときの見出しと 3 つのタブ: 概要・予算・情報",
+      "clip": [
+        "[data-testid=entity-header]",
+        "[role=tablist]"
+      ]
+    },
+    {
+      "file": "assets/cost-center-list.png",
+      "target": "usage-reports",
+      "path": "/cost-centers",
+      "selector": "[data-testid=cost-center-list]",
+      "waitFor": "[data-testid=row-actual-group-grp-1]",
+      "alt": "コストセンターの一覧。名前・今月の利用額・今月の予算・予算の進捗・今月の予測の列と、コストセンター・アカウントのまとまり"
+    },
+    {
+      "file": "assets/cost-center-create.png",
+      "target": "usage-reports",
+      "path": "/cost-centers",
+      "steps": [
+        {
+          "click": "[data-testid=cost-center-list-create]",
+          "waitFor": "[data-testid=create-costcenter-page]"
+        }
+      ],
+      "selector": "[data-testid=create-costcenter-page]",
+      "alt": "コストセンターの作成画面。名前と、束ねるアカウントを選ぶ"
+    },
+    {
+      "file": "assets/delta-overview.png",
+      "target": "usage-reports",
+      "path": "/delta",
+      "selector": "[data-testid=delta-screen]",
+      "waitFor": "[data-testid=delta-row-driver]",
+      "settleMs": 1500,
+      "alt": "変動要因の画面。月・比較対象・切り口・セグメントのツールバー、差額の要約、サービスごとの差額と原因の表"
+    },
+    {
+      "file": "assets/explorer-overview.png",
+      "target": "usage-reports",
+      "path": "/explorer",
+      "selector": "[data-testid=explorer-screen]",
+      "waitFor": "[data-testid=chart-panel]",
+      "settleMs": 1500,
+      "alt": "エクスプローラーの画面。左に切り口の選択、右に期間・粒度のツールバー、チャート、集計表"
+    },
+    {
+      "file": "assets/delta-row-open.png",
+      "target": "usage-reports",
+      "path": "/delta",
+      "waitFor": "[data-testid=delta-row-driver]",
+      "steps": [
+        {
+          "click": "[data-testid=delta-row-toggle]",
+          "waitFor": "text=使用タイプ"
+        }
+      ],
+      "settleMs": 800,
+      "selector": "[data-testid=delta-table]",
+      "alt": "サービスの行を開いたところ。使用タイプごとに使用量・実効単価・金額の前後と差額、原因が並ぶ"
+    },
+    {
+      "file": "assets/budget-years.png",
+      "target": "usage-reports",
+      "path": "/cost-centers?entity=account:111111111111&tab=budget",
+      "waitFor": "[data-testid=budget-years-list]",
+      "selector": "[data-testid=budget-years]",
+      "alt": "予算タブ。年ごとの予算の一覧と、新しい年の予算を作る欄"
+    },
+    {
+      "file": "assets/budget-monitor.png",
+      "target": "usage-reports",
+      "path": "/cost-centers?entity=account:111111111111&tab=budget",
+      "waitFor": "[data-testid=budget-years-list]",
+      "steps": [
+        {
+          "click": "[data-testid=budget-year-row-2026]",
+          "waitFor": "text=予算消化ペース"
+        }
+      ],
+      "settleMs": 1200,
+      "selector": "[role=tabpanel]",
+      "alt": "ある年の予算を開いたところ。予算総額・使用額・予算消化ペース、累積の実績の推移、月次予算の一覧"
+    },
+    {
+      "file": "assets/alerts-list.png",
+      "target": "usage-reports",
+      "path": "/alerts",
+      "waitFor": "[data-testid=alerts-row-alert-1]",
+      "selector": "[data-testid=alerts-screen]",
+      "alt": "アラートのページ。種類・対象・条件・通知先・状態の一覧"
+    },
+    {
+      "file": "assets/budget-edit.png",
+      "target": "usage-reports",
+      "path": "/cost-centers?entity=account:111111111111&tab=budget",
+      "waitFor": "[data-testid=budget-years-list]",
+      "steps": [
+        {
+          "click": "[data-testid=budget-year-row-2026]",
+          "waitFor": "text=予算を編集"
+        },
+        {
+          "click": "text=予算を編集",
+          "waitFor": "text=年間予算を12ヶ月に配る"
+        }
+      ],
+      "settleMs": 1000,
+      "selector": "[role=tabpanel]",
+      "alt": "予算の編集画面。左に年間予算・配り方・微調整、右に月ごとの予算・固定・前年実績の表"
+    },
+    {
+      "file": "assets/adjustments-overview.png",
+      "target": "billing",
+      "path": "/",
+      "waitFor": "[data-testid=adjustments-total]",
+      "selector": "[data-testid=adjustments-page]",
+      "alt": "調整項目の画面。対象月・表示の設定・エクスポートの帯と、アカウント・タイプ・プロダクト・コストの表、合計"
+    },
+    {
+      "file": "assets/adjustments-filter.png",
+      "target": "billing",
+      "path": "/",
+      "waitFor": "[data-testid=adjustments-total]",
+      "steps": [
+        {
+          "click": "[data-testid=adjustments-settings-button]",
+          "waitFor": "text=絞り込み"
+        },
+        {
+          "click": "text=絞り込み",
+          "waitFor": "text=種別"
+        }
+      ],
+      "settleMs": 600,
+      "selector": "[data-testid=adjustments-filter-panel]",
+      "alt": "表示の設定の「絞り込み」。種別とアカウントを複数選べる"
+    },
+    {
+      "file": "assets/usage-details-groups.png",
+      "target": "billing",
+      "path": "/?page=invoices&groups=2",
+      "waitFor": "[data-testid=usage-details-table]",
+      "selector": "[data-testid=usage-details-page]",
+      "alt": "ご利用明細の入口。請求グループの一覧と、行ごとの「ご利用明細を開く」"
+    },
+    {
+      "file": "assets/users-list.png",
+      "target": "access",
+      "path": "/access/users",
+      "waitFor": "[data-testid=users-list]",
+      "selector": "[data-testid=users-page]",
+      "alt": "ユーザーの一覧。ユーザー名・ユーザーID・メールアドレス・権限・多要素認証・状態の列と「ユーザーを追加」"
+    },
+    {
+      "file": "assets/user-create.png",
+      "target": "access",
+      "path": "/access/users/new",
+      "waitFor": "[data-testid=user-create-submit]",
+      "selector": "[data-testid=user-create-page]",
+      "mask": [
+        "[data-testid=user-password-input]"
+      ],
+      "alt": "ユーザーを追加の画面。ユーザーID・ユーザー名・メールアドレス・初期パスワード"
+    },
+    {
+      "file": "assets/user-created-dialog.png",
+      "target": "access",
+      "path": "/access/users/new",
+      "waitFor": "[data-testid=user-create-submit]",
+      "steps": [
+        {
+          "fill": {
+            "selector": "[data-testid=user-id-input]",
+            "value": "sato_kenta"
+          }
+        },
+        {
+          "fill": {
+            "selector": "[data-testid=user-name-input]",
+            "value": "佐藤 健太"
+          }
+        },
+        {
+          "fill": {
+            "selector": "[data-testid=user-email-input]",
+            "value": "kenta@example.com"
+          }
+        },
+        {
+          "click": "[data-testid=user-create-submit]",
+          "waitFor": "[data-testid=user-created-dialog]"
+        }
+      ],
+      "settleMs": 800,
+      "selector": "[data-testid=user-created-dialog]",
+      "mask": [
+        "[data-testid=initial-password-input]",
+        "[data-testid=user-created-login-info-text]"
+      ],
+      "alt": "「ユーザーを作成しました」のダイアログ。初期パスワードを渡す節（ユーザーID・初期パスワード・本人に渡すログイン情報と「ログイン情報をコピー」）と、権限を設定する節（「権限を設定する」「あとで設定する」）"
+    },
+    {
+      "file": "assets/user-roles-page.png",
+      "target": "access",
+      "path": "/access/users/orphan_user/roles",
+      "waitFor": "[data-testid=role-picker]",
+      "settleMs": 800,
+      "selector": "[data-testid=user-roles-page]",
+      "alt": "権限を設定の画面。左に権限のチェックリスト、右にできること、下に「変更を保存」"
+    },
+    {
+      "file": "assets/user-detail-roles.png",
+      "target": "access",
+      "path": "/access/users/orphan_user",
+      "waitFor": "text=権限がまだ付いていません",
+      "settleMs": 800,
+      "selector": "[data-testid=user-detail-page]",
+      "alt": "権限が付いていないユーザーの詳細。「権限がまだ付いていません」の案内と「権限を設定する」のリンク"
+    },
+    {
+      "file": "assets/user-detail-mfa.png",
+      "target": "access",
+      "path": "/access/users/yamada_taro",
+      "waitFor": "[data-testid=user-detail-mfa-value]",
+      "settleMs": 800,
+      "selector": "[data-testid=user-detail-page]",
+      "alt": "ユーザーの詳細。「ユーザー情報」と「多要素認証」のカード。多要素認証は「設定済み」と方式（Authenticator App）"
+    },
+    {
+      "file": "assets/roles-list.png",
+      "target": "access",
+      "path": "/access/roles",
+      "waitFor": "[data-testid=roles-list]",
+      "selector": "[data-testid=roles-page]",
+      "alt": "権限の管理。機能の利用と管理のタブ、権限名・できること・対象範囲・ユーザー数の表"
+    },
+    {
+      "file": "assets/role-create.png",
+      "target": "access",
+      "path": "/access/roles/new",
+      "waitFor": "[data-testid=role-editor-permissions]",
+      "selector": "[data-testid=role-form-page]",
+      "alt": "権限を作成の画面。権限名、サービスを選ぶ3枚のカード、できることのチェックリスト、対象範囲"
+    },
+    {
+      "target": "preferences",
+      "selector": "[data-testid=preferences-page]",
+      "settleMs": 1000,
+      "file": "assets/my-account.png",
+      "path": "/?screen=/preferences/my-account",
+      "waitFor": "text=多要素認証",
+      "alt": "マイアカウント。アカウント情報、パスワード変更、多要素認証、言語",
+      "viewport": {
+        "height": 1200
+      }
+    },
+    {
+      "target": "preferences",
+      "selector": "[data-testid=preferences-page]",
+      "settleMs": 1000,
+      "file": "assets/access-tokens.png",
+      "path": "/?screen=/preferences/accessToken",
+      "waitFor": "text=新しいトークンの作成",
+      "alt": "API アクセストークンの一覧と「新しいトークンの作成」",
+      "viewport": {
+        "height": 1200
+      }
+    },
+    {
+      "target": "preferences",
+      "selector": "[data-testid=preferences-page]",
+      "settleMs": 1000,
+      "file": "assets/notification-channels.png",
+      "path": "/?screen=/preferences/notification",
+      "waitFor": "text=チャネル追加",
+      "alt": "通知設定。通知の全体スイッチと、宛先（チャネル）の一覧",
+      "viewport": {
+        "height": 1200
+      }
+    },
+    {
+      "target": "preferences",
+      "selector": "[data-testid=preferences-page]",
+      "settleMs": 1000,
+      "file": "assets/identity-providers.png",
+      "path": "/?screen=/preferences/identityProvider",
+      "waitFor": "text=IdPを追加",
+      "alt": "IdP 連携。登録済み IdP の一覧と「IdPを追加」",
+      "viewport": {
+        "height": 1200
+      }
+    },
+    {
+      "target": "preferences",
+      "selector": "[data-testid=preferences-page]",
+      "settleMs": 1000,
+      "file": "assets/ip-filters.png",
+      "path": "/?screen=/preferences/ip-configuration",
+      "waitFor": "text=IPを追加",
+      "alt": "IP フィルター。効き方の説明、ホワイトリスト／ブラックリストの切り替え、一覧",
+      "viewport": {
+        "height": 1200
+      }
+    },
+    {
+      "file": "assets/ip-filter-add.png",
+      "target": "preferences",
+      "path": "/?screen=/preferences/ip-configuration",
+      "waitFor": "text=IPを追加",
+      "steps": [
+        {
+          "click": "text=IPを追加",
+          "waitFor": "[role=dialog]"
+        }
+      ],
+      "settleMs": 600,
+      "selector": "[role=dialog]",
+      "alt": "IPフィルターを追加のダイアログ。IPアドレスまたはCIDR、種別（ホワイトリスト／ブラックリスト）、スコープ"
+    },
+    {
+      "file": "assets/access-token-generate.png",
+      "target": "preferences",
+      "path": "/?screen=/preferences/accessToken",
+      "waitFor": "text=新しいトークンの作成",
+      "steps": [
+        {
+          "click": "text=新しいトークンの作成",
+          "waitFor": "[role=dialog]"
+        }
+      ],
+      "settleMs": 600,
+      "selector": "[role=dialog]",
+      "alt": "新しいトークンの作成のダイアログ。トークン名を入れて発行する"
+    },
+    {
+      "file": "assets/explorer-events.png",
+      "target": "usage-reports",
+      "path": "/explorer?start=2026-01-01&end=2026-11-17&granularity=monthly",
+      "waitFor": "[data-testid=events-button-2026-06-01]",
+      "steps": [
+        {
+          "click": "[data-testid=events-button-2026-06-01]"
+        },
+        {
+          "waitFor": "[data-testid=events-list]"
+        }
+      ],
+      "clip": [
+        "[data-testid=chart-panel]",
+        "[data-testid=events-list]"
+      ],
+      "viewport": {
+        "height": 1400
+      },
+      "settleMs": 1500,
+      "alt": "エクスプローラーのチャートの下の「イベント」の行。6 月の件数のボタンを押すと、チャートの 6 月の背景が色づき、その月の予約割引の開始と終了の一覧が開く"
+    }
+  ]
+}
