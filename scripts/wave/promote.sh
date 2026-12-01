@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-# wave-next（Wave の記事の待機ブランチ）を main にマージして push する。
-# アプリ（wave-apps）を prod に出したときに .github/workflows/promote-wave.yml から呼ばれる。手元でも動く。
+# Merge wave-next (the staging branch for Wave articles) into main and push.
+# Called by .github/workflows/promote-wave.yml when the app (wave-apps) is released to prod. Also works locally.
 #
-# Wave の記事の PR は wave-next に入れる。main に入ると即公開されるので、
-# 画面より先に記事が出ないよう、アプリのリリースのときにまとめて main へ入れる。
+# PRs for Wave articles go to wave-next. Anything on main is published immediately,
+# so Wave articles are merged into main together at app release time, never ahead of the UI they describe.
 #
-# - wave-next に main に無いコミットが無ければ、何もしない
-# - マージがぶつかったら止める（手で直す）。push はしない
-# - マージした結果をビルドし、Wave の記事に問題があれば止める。push はしない
-# - DRY_RUN=true なら、マージと検査だけして push しない
-# - push が他の人の push と重なって弾かれたら、取り直して 3 回までやり直す
+# - If wave-next has no commits missing from main, do nothing
+# - If the merge conflicts, stop without pushing (resolve by hand)
+# - Build the merged result and stop without pushing if the Wave articles have problems
+# - With DRY_RUN=true, merge and check only; do not push
+# - If the push is rejected because someone else pushed meanwhile, refetch and retry (up to 3 times)
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 

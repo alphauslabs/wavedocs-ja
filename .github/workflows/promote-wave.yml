@@ -1,25 +1,25 @@
 name: promote-wave
 
-# Wave の記事を公開する: wave-next（Wave の記事の待機ブランチ）を main へマージし、サイトを公開し直す。
-# アプリ（wave-apps）を prod に出したときに、wave-apps の scripts/promote.sh が
-# repository_dispatch（event_type: release）で起こす。手で起こすときは Actions の画面か
+# Publish Wave articles: merge wave-next (the staging branch for Wave articles) into main and redeploy the site.
+# Triggered by wave-apps' scripts/promote.sh via repository_dispatch (event_type: release)
+# when the app is released to prod. To run it by hand, use the Actions page or
 #   gh workflow run promote-wave.yml -R alphauslabs/wavedocs-ja
-# 中身は scripts/wave/promote.sh（ぶつかったとき・検査に落ちたときは push しない）。
+# The logic lives in scripts/wave/promote.sh (it does not push on merge conflicts or failed checks).
 on:
   repository_dispatch:
     types: [release]
   workflow_dispatch:
     inputs:
       dry_run:
-        description: "マージと検査だけして、main に push しない"
+        description: "Merge and check only; do not push to main"
         type: boolean
         default: false
 
 permissions:
-  contents: write # main への push
-  actions: write # 公開のワークフロー（default）を起こす
+  contents: write # push to main
+  actions: write # trigger the deploy workflow (default)
 
-# 2 つ同時に動かさない（後から来たほうは、前が終わるまで待つ）
+# Never run two at once (a later run waits for the earlier one to finish)
 concurrency:
   group: promote-wave
   cancel-in-progress: false
@@ -36,7 +36,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: wave-next を main へマージする
+      - name: Merge wave-next into main
         id: promote
         env:
           DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
@@ -45,9 +45,9 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           scripts/wave/promote.sh
-      # このワークフローの権限（GITHUB_TOKEN）で push しても、push で動くワークフローは起動しない（GitHub の仕様）。
-      # 公開のワークフローを、手で起こすのと同じ形（workflow_dispatch）で起こす
-      - name: サイトを公開し直す
+      # A push made with this workflow's GITHUB_TOKEN does not trigger push-based workflows (by GitHub's design),
+      # so trigger the deploy workflow the same way as running it by hand (workflow_dispatch)
+      - name: Redeploy the site
         if: steps.promote.outputs.promoted == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
