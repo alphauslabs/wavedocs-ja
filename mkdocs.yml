@@ -46,31 +46,26 @@ nav:
         - "wavepro/gc-glossary.md"
   - "Wave":
       - "wave/index.md"
-      - "AWS":
-        - "wave/aws/index.md"
-        - "wave/aws/dashboard.md"
-        - "wave/aws/usage-reports.md"
-        - "wave/aws/reserved-instances.md"
-        - "wave/aws/savings-plans.md"
-        - "wave/aws/invoice.md"
-        - "wave/aws/budget.md"
-        - "wave/aws/fee.md"
-        - "wave/aws/tag.md"
-        - "wave/aws/reportcsv.md"
-      - "Azure":
-        - "wave/azure/index.md"
-        - "wave/azure/dashboard.md"
-        - "wave/azure/report.md"
-        - "wave/azure/reservedinstance.md"
-        - "wave/azure/invoice.md"
-      - "GCP":
-        - "wave/gcp/index.md"
-        - "wave/gcp/dashboard.md"
-        - "wave/gcp/report.md"
-        - "wave/gcp/invoice.md"
-      - "共通項目":
-        - "wave/settings.md"
-        - "wave/rbac.md"
+      - "はじめて使う":
+        - "wave/getting-started/README.md"
+        - "wave/getting-started/what-is-wave.md"
+        - "wave/getting-started/secure-my-account.md"
+      - "コストを管理する":
+        - "wave/tasks/README.md"
+        - "wave/tasks/understand-overall-cost.md"
+        - "wave/tasks/find-what-changed-from-last-month.md"
+        - "wave/tasks/explore-costs.md"
+        - "wave/tasks/split-cost-by-cost-center.md"
+        - "wave/tasks/set-budget-and-get-alerted.md"
+        - "wave/tasks/check-invoice-and-adjustments.md"
+      - "管理者の設定":
+        - "wave/admin/README.md"
+        - "wave/admin/first-steps.md"
+        - "wave/admin/invite-teammate-and-assign-roles.md"
+        - "wave/admin/enable-sso.md"
+        - "wave/admin/restrict-access-by-ip.md"
+        - "wave/admin/set-notification-destinations.md"
+        - "wave/admin/use-api-tokens.md"
   - "Aqua":
       - "aqua/index.md"
       - "aqua/utilization.md"
@@ -89,6 +84,39 @@ nav:
 plugins:
   - search:
       lang: ja
+  # 消したページの URL を開いた人を、新しいページへ送る
+  - redirects:
+      redirect_maps:
+        # 旧 Wave（app.alphaus.cloud/wave）の記事。利用者がいないので記事は消し、Wave のトップへ送る（2026-12-01）
+        "wave/aws/index.md": "wave/index.md"
+        "wave/aws/dashboard.md": "wave/index.md"
+        "wave/aws/usage-reports.md": "wave/index.md"
+        "wave/aws/reserved-instances.md": "wave/index.md"
+        "wave/aws/savings-plans.md": "wave/index.md"
+        "wave/aws/invoice.md": "wave/index.md"
+        "wave/aws/budget.md": "wave/index.md"
+        "wave/aws/fee.md": "wave/index.md"
+        "wave/aws/tag.md": "wave/index.md"
+        "wave/aws/reportcsv.md": "wave/index.md"
+        "wave/azure/index.md": "wave/index.md"
+        "wave/azure/dashboard.md": "wave/index.md"
+        "wave/azure/report.md": "wave/index.md"
+        "wave/azure/reoport.md": "wave/index.md"
+        "wave/azure/reservedinstance.md": "wave/index.md"
+        "wave/azure/invoice.md": "wave/index.md"
+        "wave/gcp/index.md": "wave/index.md"
+        "wave/gcp/dashboard.md": "wave/index.md"
+        "wave/gcp/report.md": "wave/index.md"
+        "wave/gcp/invoice.md": "wave/index.md"
+        "wave/settings.md": "wave/index.md"
+        "wave/rbac.md": "wave/index.md"
+
+# リンク切れなどを警告にする。Wave の記事（docs/wave/）の警告は、PR の検査（scripts/wave/check.py）で落とす
+validation:
+  omitted_files: warn
+  absolute_links: warn
+  unrecognized_links: warn
+  anchors: warn
 
 extra:
   alternate:
