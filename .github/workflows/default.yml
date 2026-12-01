@@ -11,9 +11,10 @@ jobs:
   Deploy:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v2
-    - uses: actions/setup-python@v2
+    - uses: actions/checkout@v4
+    - uses: actions/setup-python@v5
       with:
-        python-version: 3.x
-    - run: pip install mkdocs-material
+        python-version: "3.12"
+    # バージョンは requirements.txt で固定する（固定しないと、新しい版が出た日にビルドが壊れうる）
+    - run: pip install -r requirements.txt
     - run: mkdocs gh-deploy --force

@@ -3,6 +3,7 @@ copyright: Copyright &copy; 2024 Alphaus Cloud. All rights reserved.
 
 theme:
   name: material
+  language: ja
   logo: assets/alphaus.png
   favicon: assets/alphaus.png
   features:
@@ -85,6 +86,10 @@ nav:
   #     - "apiref/prerequest.md"
   #     - "apiref/report.md"
 
+plugins:
+  - search:
+      lang: ja
+
 extra:
   alternate:
     - name: English
@@ -95,6 +100,11 @@ extra:
       lang: ja
 
 markdown_extensions:
+  - toc:
+      # 日本語の見出しから、日本語のままの ID を作る（既定では `_1` `_2` になり、見出しへのリンクが作れない）
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
   - admonition
   - pymdownx.highlight:
       anchor_linenums: true
