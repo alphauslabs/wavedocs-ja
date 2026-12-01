@@ -1,0 +1,54 @@
+name: promote-wave
+
+# Wave の記事を公開する: wave-next（Wave の記事の待機ブランチ）を main へマージし、サイトを公開し直す。
+# アプリ（wave-apps）を prod に出したときに、wave-apps の scripts/promote.sh が
+# repository_dispatch（event_type: release）で起こす。手で起こすときは Actions の画面か
+#   gh workflow run promote-wave.yml -R alphauslabs/wavedocs-ja
+# 中身は scripts/wave/promote.sh（ぶつかったとき・検査に落ちたときは push しない）。
+on:
+  repository_dispatch:
+    types: [release]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "マージと検査だけして、main に push しない"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write # main への push
+  actions: write # 公開のワークフロー（default）を起こす
+
+# 2 つ同時に動かさない（後から来たほうは、前が終わるまで待つ）
+concurrency:
+  group: promote-wave
+  cancel-in-progress: false
+
+jobs:
+  promote:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: wave-next を main へマージする
+        id: promote
+        env:
+          DRY_RUN: ${{ inputs.dry_run == true && 'true' || 'false' }}
+          DISABLE_MKDOCS_2_WARNING: "true"
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          scripts/wave/promote.sh
+      # このワークフローの権限（GITHUB_TOKEN）で push しても、push で動くワークフローは起動しない（GitHub の仕様）。
+      # 公開のワークフローを、手で起こすのと同じ形（workflow_dispatch）で起こす
+      - name: サイトを公開し直す
+        if: steps.promote.outputs.promoted == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run default.yml --ref main -R "$GITHUB_REPOSITORY"
