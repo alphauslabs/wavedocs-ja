@@ -1,6 +1,6 @@
-# サイトのビルドに使うパッケージ。バージョンを固定する。
-# 固定しないと、MkDocs 2.0（既存のテーマとプラグインが動かない）が出た日にビルドが壊れる。
-# 上げるときは、手元で `mkdocs build` が通ることを確かめてから、ここの番号を変える。
+# Packages used to build the site. Versions are pinned on purpose:
+# unpinned, the build would break the day MkDocs 2.0 (which drops support for existing themes and plugins) is released.
+# To upgrade, confirm `mkdocs build` passes locally first, then change the versions here.
 mkdocs==1.6.1
 mkdocs-material==9.7.7
 pymdown-extensions==12.2

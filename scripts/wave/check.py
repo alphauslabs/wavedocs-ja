@@ -1,15 +1,15 @@
-"""Wave の記事（docs/wave/）について、MkDocs のビルドの警告を検査する。
+"""Check MkDocs build warnings for the Wave articles (docs/wave/).
 
-使い方:
+Usage:
     mkdocs build 2>&1 | python3 scripts/wave/check.py
 
-見るのは docs/wave/ に関わる警告だけ。
-WavePro・Aqua などほかのページの警告では落とさない（担当が別で、この検査の対象外のため）。
+Only warnings about docs/wave/ are considered. Warnings from other pages
+(WavePro, Aqua, ...) do not fail the check: they are owned by other people and out of its scope.
 
-落とすもの（どれも mkdocs.yml の validation: で警告にしている）:
-  - 目次（mkdocs.yml の nav）に載っていない Wave の記事
-  - 目次に載っているのに存在しない Wave の記事
-  - Wave の記事の中の、存在しない記事・画像・見出しへのリンク
+Fails on (each is turned into a warning by `validation:` in mkdocs.yml):
+  - Wave articles missing from the nav in mkdocs.yml
+  - Wave articles listed in the nav that do not exist
+  - Links in Wave articles to missing pages, images or headings
 """
 
 import re
@@ -21,7 +21,7 @@ WAVE = "wave/"
 
 
 def blocks(lines):
-    """警告ごとに、続く行（字下げされた一覧など）をまとめて返す。"""
+    """Yield each warning together with its continuation lines (e.g. an indented list)."""
     current = None
     for line in lines:
         if START.match(line):
@@ -41,7 +41,7 @@ def blocks(lines):
 def wave_problems(block):
     head = block[0]
     if OMITTED in head:
-        # 一覧のうち Wave の記事だけを拾う
+        # Keep only the Wave articles from the list
         pages = [l.strip()[2:] for l in block[1:] if l.strip().startswith("- ")]
         return [f"目次に載っていない: docs/{p}" for p in pages if p.startswith(WAVE)]
     text = "\n".join(block)

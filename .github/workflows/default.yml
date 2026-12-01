@@ -15,6 +15,6 @@ jobs:
     - uses: actions/setup-python@v5
       with:
         python-version: "3.12"
-    # バージョンは requirements.txt で固定する（固定しないと、新しい版が出た日にビルドが壊れうる）
+    # Versions are pinned in requirements.txt (unpinned, a new release could break the build)
     - run: pip install -r requirements.txt
     - run: mkdocs gh-deploy --force

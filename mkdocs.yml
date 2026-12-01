@@ -84,10 +84,11 @@ nav:
 plugins:
   - search:
       lang: ja
-  # 消したページの URL を開いた人を、新しいページへ送る
+  # Send visitors of removed pages to their replacement
   - redirects:
       redirect_maps:
-        # 旧 Wave（app.alphaus.cloud/wave）の記事。利用者がいないので記事は消し、Wave のトップへ送る（2026-12-01）
+        # Legacy Wave (app.alphaus.cloud/wave) articles. It has no users left, so the articles were moved to
+        # archive/wave-legacy/ (not published) and their URLs go to the Wave top page (2026-12-01)
         "wave/aws/index.md": "wave/index.md"
         "wave/aws/dashboard.md": "wave/index.md"
         "wave/aws/usage-reports.md": "wave/index.md"
@@ -111,7 +112,7 @@ plugins:
         "wave/settings.md": "wave/index.md"
         "wave/rbac.md": "wave/index.md"
 
-# リンク切れなどを警告にする。Wave の記事（docs/wave/）の警告は、PR の検査（scripts/wave/check.py）で落とす
+# Report broken links etc. as warnings. Warnings in Wave articles (docs/wave/) fail the PR check (scripts/wave/check.py)
 validation:
   omitted_files: warn
   absolute_links: warn
@@ -129,7 +130,7 @@ extra:
 
 markdown_extensions:
   - toc:
-      # 日本語の見出しから、日本語のままの ID を作る（既定では `_1` `_2` になり、見出しへのリンクが作れない）
+      # Keep Japanese heading text in heading IDs (the default turns them into `_1`, `_2`, so headings cannot be linked)
       slugify: !!python/object/apply:pymdownx.slugs.slugify
         kwds:
           case: lower
