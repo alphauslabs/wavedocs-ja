@@ -1,7 +1,7 @@
 name: check-wave
 
-# Wave の記事（docs/wave/）の検査。目次の漏れ・リンク切れ・存在しない見出しへのリンクで落とす。
-# WavePro・Aqua などほかのページの警告では落とさない（scripts/wave/check.py）。
+# Checks the Wave articles (docs/wave/): fails on pages missing from nav, broken links, and links to missing headings.
+# Warnings from other pages (WavePro, Aqua, ...) do not fail it (see scripts/wave/check.py).
 on:
   pull_request:
   push:
@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
-      - name: ビルドして Wave の記事の警告を見る
+      - name: Build and check warnings for Wave articles
         env:
           DISABLE_MKDOCS_2_WARNING: "true"
         run: |

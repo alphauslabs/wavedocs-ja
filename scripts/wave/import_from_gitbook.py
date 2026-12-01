@@ -1,19 +1,21 @@
-"""Wave のユーザーガイドを、GitBook 用の原稿（alphauslabs/wave-docs）から docs/wave/ へ取り込む。
+"""Import the Wave user guide from its GitBook sources (alphauslabs/wave-docs) into docs/wave/.
 
-使い方:
-    python3 scripts/wave/import_from_gitbook.py <wave-docs を展開したディレクトリ>
+Usage:
+    python3 scripts/wave/import_from_gitbook.py <directory with wave-docs extracted>
 
-例（wave-docs の release ブランチ = いま GitBook で公開している版を取り込む）:
+Example (import wave-docs' release branch, i.e. the version currently published on GitBook):
     mkdir /tmp/wave-src && git -C <wave-docs> archive origin/release \\
         README.md getting-started tasks admin assets | tar -x -C /tmp/wave-src
     python3 scripts/wave/import_from_gitbook.py /tmp/wave-src
 
-やること:
-  - docs/wave/ を空にして、記事と画像を入れ直す（README.md → index.md、画像は docs/wave/assets/）
-  - GitBook の注意書き {% hint style="..." %} を MkDocs の !!! に書き換える
-  - 字下げ 2〜3 文字を 4 文字にそろえる（MkDocs は、箇条書きの中身を 4 文字下げないと認識しない）
+What it does:
+  - Empties docs/wave/ and copies the articles and images back in
+    (README.md -> index.md, images -> docs/wave/assets/)
+  - Rewrites GitBook hints {% hint style="..." %} as MkDocs admonitions (!!!)
+  - Normalizes list indentation to 4 spaces (MkDocs only treats content indented
+    by 4 spaces as part of a list item)
 
-⚠️ 移行の切り替えが終わり、記事をこのリポジトリで直接書くようになったら、このスクリプトは消す。
+Delete this script once the migration is complete and articles are written in this repository directly.
 """
 
 import re
@@ -38,12 +40,13 @@ def indent_of(line: str) -> int:
 
 
 def continues_list(lines: list[str], start: int) -> bool:
-    """start 行目から始まる「字下げされていない塊」の後に、2 以上の番号の手順が続くか。
+    """Whether the unindented block starting at index `start` is followed by an ordered item numbered 2 or more.
 
-    原稿には、手順 3 と手順 4 の間に字下げしない画像・注意書き・段落を置いたものがある。
-    GitBook は手順を区切って「4.」から始め直すので正しく見えるが、MkDocs は始める番号を無視して
-    「1.」に戻す（番号を守る sane_lists は、WavePro のページの表示が変わるので使えない）。
-    そこで、その塊を前の手順の中に入れて、手順を区切らないようにする。
+    Some sources put an unindented image, hint or paragraph between step 3 and step 4.
+    GitBook ends the list there and restarts it at "4.", so it looks right; MkDocs ignores
+    the start number and restarts at "1." (the sane_lists extension would keep it, but it
+    changes how WavePro pages render, so it is not used).
+    Such blocks are therefore moved into the previous step so the list is not split.
     """
     for line in lines[start:]:
         if not line.strip():
@@ -57,17 +60,17 @@ def continues_list(lines: list[str], start: int) -> bool:
 
 
 def reindent(lines: list[str], path: Path) -> list[str]:
-    """手順（箇条書き）の中身の字下げを 4 文字にそろえる。
+    """Normalize indentation of list item content to 4 spaces.
 
-    - 手順の中の、字下げ 1〜3 文字の行 → 4 文字
-    - 手順と手順の間にある字下げしない塊 → 前の手順の中に入れる（continues_list）
-    - 手順の外の、字下げ 1〜3 文字の行 → 字下げを外す（GitBook でもただの段落として出ていた）
-    それより深い字下げは原稿に無いので、出てきたら止める。
+    - Lines indented by 1-3 spaces inside a list -> 4 spaces
+    - Unindented blocks between two steps -> moved into the previous step (see continues_list)
+    - Lines indented by 1-3 spaces outside a list -> unindented (GitBook rendered them as plain paragraphs too)
+    Deeper indentation does not occur in the sources, so the script stops if it finds any.
     """
     out = []
-    in_list = False   # いま手順（箇条書き）の中にいるか
-    list_kind = None  # いまの箇条書きの種類（"ol" 番号付き／"ul" 番号なし）
-    absorbing = False  # 手順の間の塊を、前の手順に入れているところか
+    in_list = False   # currently inside a list
+    list_kind = None  # kind of the current list ("ol" ordered / "ul" unordered)
+    absorbing = False  # currently moving a between-steps block into the previous step
     for n, line in enumerate(lines, 1):
         width = indent_of(line)
         if not line.strip():
@@ -80,13 +83,15 @@ def reindent(lines: list[str], path: Path) -> list[str]:
                 kind = "ol" if ORDERED_ITEM.match(line) else "ul"
                 prev = out[-1] if out else ""
                 if in_list and kind != list_kind:
-                    # MkDocs は、番号付きの手順の直後の「・」の箇条書きを同じ手順としてつなげ、番号を振ってしまう
-                    # （逆も同じ）。GitBook では別の箇条書きなので、画面に出ないコメントで区切る
+                    # MkDocs merges a bullet list that directly follows an ordered list into it and numbers
+                    # the bullets (and vice versa). GitBook keeps them separate, so split them with an
+                    # HTML comment, which is not rendered
                     if prev:
                         out.append("")
                     out += ["<!-- 箇条書きを分ける -->", ""]
                 elif prev and not LIST_ITEM.match(prev.lstrip()):
-                    # MkDocs は、段落の直後の行の「4.」を段落の続きとして読む。空行を入れて手順として読ませる
+                    # MkDocs reads a "4." right after a paragraph line as part of the paragraph.
+                    # Insert a blank line so it is read as a list item
                     out.append("")
                 in_list, list_kind, absorbing = True, kind, False
                 out.append(line)
@@ -103,7 +108,7 @@ def reindent(lines: list[str], path: Path) -> list[str]:
 
 
 def convert_hints(lines: list[str], path: Path) -> list[str]:
-    """{% hint %} … {% endhint %} を !!! <種類> "" に書き換える。題（Info・Warning）は付けない（GitBook でも出ていない）。"""
+    """Rewrite {% hint %} ... {% endhint %} as !!! <type> "". No title (Info, Warning) is shown, as on GitBook."""
     out = []
     indent = None
     for n, line in enumerate(lines, 1):
