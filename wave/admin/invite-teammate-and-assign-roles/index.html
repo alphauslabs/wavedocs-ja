@@ -1,0 +1,3359 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="同僚のユーザーを追加して初期パスワードを渡し、権限を割り当てて Wave でできることを決めます。権限そのものの作り方と、選べる「できること」の一覧、サポート外の権限、ユーザーの多要素認証を必須にする方法も説明します。">
+      
+      
+      
+      
+        <link rel="prev" href="../first-steps/">
+      
+      
+        <link rel="next" href="../enable-sso/">
+      
+      
+        
+          <link rel="alternate" href="/wavedocs/" hreflang="en">
+        
+          <link rel="alternate" href="/wavedocs-ja/" hreflang="ja">
+        
+      
+      
+      <link rel="icon" href="../../../assets/alphaus.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>同僚を招待して権限を割り当てる - WavePro Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#同僚を招待して権限を割り当てる" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../../.." title="WavePro Documentation" class="md-header__button md-logo" aria-label="WavePro Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/alphaus.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            WavePro Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              同僚を招待して権限を割り当てる
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+      <div class="md-header__option">
+  <div class="md-select">
+    
+    <button class="md-header__button md-icon" aria-label="言語切り替え">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m12.87 15.07-2.54-2.51.03-.03A17.5 17.5 0 0 0 14.07 6H17V4h-7V2H8v2H1v2h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2zm-2.62 7 1.62-4.33L19.12 17z"/></svg>
+    </button>
+    <div class="md-select__inner">
+      <ul class="md-select__list">
+        
+          <li class="md-select__item">
+            <a href="/wavedocs/" hreflang="en" class="md-select__link">
+              English
+            </a>
+          </li>
+        
+          <li class="md-select__item">
+            <a href="/wavedocs-ja/" hreflang="ja" class="md-select__link">
+              日本語
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</div>
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="タブ" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../.." class="md-tabs__link">
+          
+  
+  
+  WavePro
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../" class="md-tabs__link">
+          
+  
+  
+  Wave
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../aqua/" class="md-tabs__link">
+          
+  
+  
+  Aqua
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../blueapi/overview/" class="md-tabs__link">
+          
+  
+  
+  Blue API
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="WavePro Documentation" class="md-nav__button md-logo" aria-label="WavePro Documentation" data-md-component="logo">
+      
+  <img src="../../../assets/alphaus.png" alt="logo">
+
+    </a>
+    WavePro Documentation
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WavePro
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    WavePro
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    公式ユーザーガイド
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_2" id="__nav_1_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    AWS
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    AWS
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/aws/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WavePro for AWS 概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/dashboard/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダッシュボード
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/repto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レポート
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/budget-and-forecast/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レポート- コスト
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/notification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レポート - 予算通知設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/repto-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レポート - 分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/repto-repto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レポート-レポート
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/reportfilter/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    レポートフィルター
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/api/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API アクセストークンの発行
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_3" id="__nav_1_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Azure
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Azure
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/wave-pro-for-azure/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave Pro for Azure 概要
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAML
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    SAML
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/saml/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SAMLベースのフェデレーション認証
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/saml-subuser/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    サブユーザーの設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_5" id="__nav_1_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Settings
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Settings
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/settings/password/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    パスワードの変更
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_5_2" id="__nav_1_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RBAC
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_1_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    RBAC
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/settings/rbac/rbac/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    サブユーザーの管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/settings/rbac/about-role/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    権限について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/settings/rbac/how-to-use/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    操作方法
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/csvnonitsuite/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CSVの形式について
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/aqua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aqua
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_8" id="__nav_1_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    スマート予約割引サービス
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    スマート予約割引サービス
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-feature-explainer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    スマート予約割引サービスのご紹介
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-full-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WavePRO を使ったスマート予約割引プランの計画・購入・管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-quick-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    WavePROクイックガイド
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-billing-and-fee-guide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    請求・料金ガイド
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-faqs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    スマート予約割引サービス よくあるご質問
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-status-and-screen-reference/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ステータス・画面リファレンス
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../wavepro/gc-glossary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    用語集
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Wave
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave ユーザーガイド
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_2" id="__nav_2_2_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめて使う
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    はじめて使う
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    はじめて使う
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/what-is-wave/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Wave でできること
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/secure-my-account/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    自分のアカウントを守る・表示言語を変える
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../getting-started/supported-browsers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    対応しているブラウザ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_2_3" id="__nav_2_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コストを管理する
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    コストを管理する
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コストを管理する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/understand-overall-cost/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    コストの全体像を把握する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/find-what-changed-from-last-month/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    先月と比べて何が増えたか調べる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/explore-costs/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    切り口を変えてコストを分析する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/split-cost-by-cost-center/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    部門・プロジェクト別にコストを分ける
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/set-budget-and-get-alerted/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    予算を設定して超過に気づく
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../tasks/check-invoice-and-adjustments/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    請求の明細と調整項目を確認する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+          
+          
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2_4" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_2_4" id="__nav_2_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理者の設定
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_2_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_2_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    管理者の設定
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理者の設定
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../first-steps/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    管理者が最初にやること
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同僚を招待して権限を割り当てる
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    同僚を招待して権限を割り当てる
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ユーザーを追加する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. ユーザーを追加する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-権限を割り当てる" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 権限を割り当てる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ユーザーの状態" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ユーザーの状態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#多要素認証の状態を見る解除する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多要素認証の状態を見る・解除する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#多要素認証を必須にする" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多要素認証を必須にする
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="多要素認証を必須にする">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#必須を外す" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        必須を外す
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#権限を作る編集する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        権限を作る・編集する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="権限を作る・編集する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#作る" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#機能の利用のできることの一覧" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        機能の利用の「できること」の一覧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#サポート外の権限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        サポート外の権限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#複製する削除する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        複製する・削除する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#用語" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#関連" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        関連
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../enable-sso/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SSO（IdP 連携）でログインできるようにする
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../restrict-access-by-ip/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    接続元 IP を制限する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../set-notification-destinations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    通知の宛先を登録する
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../use-api-tokens/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API トークンを発行して外部から使う
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Aqua
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Aqua
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../aqua/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ダッシュボード
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../aqua/utilization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インスタンス使用状況
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../aqua/risp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    インスタンス予約管理
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../aqua/recommendation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    RI/SP レコメンデーション
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Blue API
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Blue API
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blueapi/overview/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Overview
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../blueapi/authentication/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Authentication
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1-ユーザーを追加する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. ユーザーを追加する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-権限を割り当てる" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 権限を割り当てる
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#ユーザーの状態" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ユーザーの状態
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#多要素認証の状態を見る解除する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多要素認証の状態を見る・解除する
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#多要素認証を必須にする" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        多要素認証を必須にする
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="多要素認証を必須にする">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#必須を外す" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        必須を外す
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#権限を作る編集する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        権限を作る・編集する
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="権限を作る・編集する">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#作る" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        作る
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#機能の利用のできることの一覧" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        機能の利用の「できること」の一覧
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#サポート外の権限" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        サポート外の権限
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#複製する削除する" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        複製する・削除する
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#用語" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        用語
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#関連" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        関連
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="同僚を招待して権限を割り当てる">同僚を招待して権限を割り当てる</h1>
+<p>Wave に同僚を招待するには、<strong>ユーザーを追加</strong>してから、そのユーザーに<strong>権限</strong>を割り当てます。2 つは別の操作です。権限が 1 つも無いユーザーはログインはできますが、Wave で何もできません。</p>
+<p>どちらも、サイドバーの<strong>設定</strong>から「ユーザー」「権限の管理」を開きます。</p>
+<div class="admonition info">
+<p>これらの画面を操作できるのは、ユーザー管理・権限管理の権限を持つ利用者だけです。自分に権限が無いときは、管理者に依頼してください。</p>
+</div>
+<h2 id="1-ユーザーを追加する">1. ユーザーを追加する</h2>
+<p><img alt="ユーザーの一覧。ユーザー名・ユーザーID・メールアドレス・権限・多要素認証・状態の列と「ユーザーを追加」" src="../../assets/users-list.png" /></p>
+<ol>
+<li>
+<p>設定の<strong>ユーザー</strong>を開き、<strong>ユーザーを追加</strong>を押します。</p>
+<p><img alt="ユーザーを追加の画面。ユーザーID・ユーザー名・メールアドレス・初期パスワード" src="../../assets/user-create.png" /></p>
+</li>
+<li>
+<p>次の項目を入力します。</p>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>決まり</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ユーザーID</strong></td>
+<td>ログインに使う識別子。6〜32 文字の英数字・アンダースコア（_）・ピリオド（.）。<strong>ハイフンは使えず、作成後は変更できません</strong></td>
+</tr>
+<tr>
+<td><strong>ユーザー名</strong></td>
+<td>画面に表示される名前（64 文字以内）</td>
+</tr>
+<tr>
+<td><strong>メールアドレス</strong></td>
+<td>本人のメールアドレス</td>
+</tr>
+<tr>
+<td><strong>初期パスワード</strong></td>
+<td>8〜32 文字。自動生成された値をそのまま使うか、書き換えます</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p><strong>ユーザーを作成</strong>を押します。「ユーザーを作成しました」のダイアログが開きます。</p>
+<p><img alt="「ユーザーを作成しました」のダイアログ。初期パスワードを渡す節（ユーザーID・初期パスワード・本人に渡すログイン情報と「ログイン情報をコピー」）と、権限を設定する節（「権限を設定する」「あとで設定する」）" src="../../assets/user-created-dialog.png" /></p>
+<div class="admonition warning">
+<p><strong>初期パスワードはメールで送信されません。</strong> このダイアログに一度だけ表示されます。ダイアログを閉じると二度と表示できません（その場合は「パスワードをリセット」で新しいパスワードを設定します）。</p>
+</div>
+<p>ダイアログの<strong>本人に渡すログイン情報</strong>には、本人がログインするのに要るものがまとまっています。<strong>ログイン情報をコピー</strong>を押すと、次の形の文がまとめてコピーされるので、チャットなど安全な手段で本人へ渡してください。</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>Wave のログイン情報
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>ログイン画面: https://wave.alphaus.cloud/login
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>ユーザーID: sato_kenta
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>パスワード: （初期パスワード）
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>ログインしたら、設定の「マイアカウント」でパスワードを変更してください。
+</code></pre></div>
+<p>ユーザーIDだけを渡したいときは、ユーザーIDの横のコピーを押します。パスワードの欄の目のアイコンで隠すと、ログイン情報の中のパスワードも伏せて表示されます（コピーされる文は変わりません）。</p>
+</li>
+<li>
+<p>ダイアログの<strong>権限を設定する</strong>を押すと、続けて権限を割り当てられます（次の手順）。<strong>あとで設定する</strong>を押すとユーザーの一覧に戻り、一覧では状態が<strong>権限未設定</strong>と表示されます。</p>
+</li>
+</ol>
+<h2 id="2-権限を割り当てる">2. 権限を割り当てる</h2>
+<p>作成直後のユーザーには権限がありません。権限は、ユーザーの詳細とは別の<strong>権限を設定</strong>の画面で割り当てます。</p>
+<p><img alt="権限が付いていないユーザーの詳細。「権限がまだ付いていません」の案内と「権限を設定する」のリンク" src="../../assets/user-detail-roles.png" /></p>
+<ol>
+<li>
+<p><strong>権限を設定</strong>の画面を開きます。作成直後ならダイアログの<strong>権限を設定する</strong>から、あとからならユーザーの詳細の<strong>権限を設定する</strong>（「権限がまだ付いていません」の案内、または<strong>権限</strong>の見出しの横）から開きます。</p>
+<p><img alt="権限を設定の画面。左に権限のチェックリスト、右にできること、下に「変更を保存」" src="../../assets/user-roles-page.png" /></p>
+</li>
+<li>
+<p>割り当てる権限にチェックを付けます。<strong>「機能の利用」の権限を最低 1 つ</strong>選びます。ユーザーや権限を管理させたい場合は「管理」の権限も付けます。右の<strong>できること</strong>には、選んだ権限でできることの見込みが表示されます。</p>
+</li>
+<li><strong>変更を保存</strong>を押します。ユーザーの詳細に戻り、いま付いている権限と<strong>できること</strong>が表示されます。ここに出ているものが、そのユーザーが実際にできることです。</li>
+</ol>
+<div class="admonition info">
+<p>割り当てられる権限がまだ 1 つも無いときは、<strong>権限を設定</strong>の画面に<strong>権限を作成</strong>のボタンが表示されます。先に権限を作ってから、ユーザーの詳細の<strong>権限を設定する</strong>で戻ってきてください（作り方は下の「権限を作る・編集する」）。</p>
+</div>
+<div class="admonition info">
+<p>複数の権限を持つユーザーは、対象範囲が<strong>広いほうが優先</strong>されます。「すべてのアカウント」の権限と「1 件に限定」の権限を両方持つと、すべてのアカウントを見られます。</p>
+</div>
+<p>保存した権限の一部しか付かなかった場合は、何件付いたかが表示されます。足りないものがあれば、もう一度保存してください。</p>
+<h2 id="ユーザーの状態">ユーザーの状態</h2>
+<table>
+<thead>
+<tr>
+<th>状態</th>
+<th>意味</th>
+<th>対処</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>有効</strong></td>
+<td>ログインでき、権限がある</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>権限未設定</strong></td>
+<td>ログインはできるが、何もできない</td>
+<td>権限を割り当てる</td>
+</tr>
+<tr>
+<td><strong>ロック中</strong></td>
+<td>ログインに失敗し続けてロックされた</td>
+<td>詳細画面の<strong>ロックを解除</strong>。本人にパスワードを設定し直してもらうなら「パスワード再設定メールを送る」にチェック</td>
+</tr>
+</tbody>
+</table>
+<p>ユーザーの詳細では、メールアドレス・ユーザー名・パスワードを変更できます。ユーザー ID は変更できません。右上の<strong>⋯</strong>から<strong>パスワードをリセット</strong>して保存すると、「パスワードをリセットしました」のダイアログに新しいパスワードを含むログイン情報が出ます。作成のときと同じく<strong>ログイン情報をコピー</strong>で本人へ渡してください。このダイアログも、閉じると二度と表示できません。ユーザーを削除すると、そのユーザーはログインできなくなります（自分自身は削除できません）。</p>
+<h2 id="多要素認証の状態を見る解除する">多要素認証の状態を見る・解除する</h2>
+<p>ユーザーが多要素認証を設定しているかは、一覧の<strong>多要素認証</strong>の列と、ユーザーの詳細の<strong>多要素認証</strong>のカードで確かめられます。見られるのは「ユーザーを追加・削除する」の権限を持つ利用者だけです。</p>
+<p><img alt="ユーザーの詳細。「ユーザー情報」と「多要素認証」のカード。多要素認証は「設定済み」と方式（Authenticator App）" src="../../assets/user-detail-mfa.png" /></p>
+<table>
+<thead>
+<tr>
+<th>表示</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>設定済み</strong>（下に Authenticator App／メール認証）</td>
+<td>多要素認証を設定している。両方を設定している人は、ログインで先に求められる Authenticator App が表示されます</td>
+</tr>
+<tr>
+<td><strong>未設定</strong></td>
+<td>設定していない。登録を始めて確認が済んでいない人も含みます</td>
+</tr>
+<tr>
+<td><strong>取得できませんでした</strong></td>
+<td>状態を確認できなかった。「未設定」という意味ではありません</td>
+</tr>
+</tbody>
+</table>
+<p>多要素認証を設定するのはユーザー本人です（マイアカウントから設定します）。管理者が代わりに設定することはできません。</p>
+<p>本人が端末をなくすなどして多要素認証を使えなくなったときは、ユーザーの詳細の右上の<strong>⋯</strong>から<strong>多要素認証を解除</strong>を選びます。確認で<strong>解除する</strong>を押すと、そのユーザーの設定が消え、本人が設定し直すまではパスワードだけでログインできる状態になります。解除したら、本人に設定し直すよう伝えてください。</p>
+<p>ただし、そのユーザーに<a href="#多要素認証を必須にする">多要素認証を必須</a>にしている場合は、パスワードだけでログインできるのは期限までです。期限を過ぎていれば、次のログインで設定し直すよう求められます（確認にも、そのことと期限が表示されます）。</p>
+<div class="admonition info">
+<p><strong>多要素認証を解除</strong>が出るのは、多要素認証を設定済みのほかのユーザーの詳細だけです。自分自身の多要素認証は、マイアカウントから変更してください。</p>
+</div>
+<h2 id="多要素認証を必須にする">多要素認証を必須にする</h2>
+<p>組織のユーザーに多要素認証の設定を求めたいときは、<strong>必須</strong>にします。必須にされたユーザーは、期限までに多要素認証を設定する必要があり、期限を過ぎても設定していないと、次のログインで設定を求められます。操作できるのは「ユーザーを追加・削除する」の権限を持つ利用者です。</p>
+<ol>
+<li>ユーザーの一覧の右上にある<strong>多要素認証を必須にする</strong>を押します。1 人だけなら、ユーザーの詳細の<strong>多要素認証</strong>のカードの<strong>必須にする</strong>からも開けます（そのユーザーが選ばれた状態で開きます）。</li>
+<li>
+<p><strong>対象</strong>を選びます。</p>
+<table>
+<thead>
+<tr>
+<th>対象</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>組織の全員</strong></td>
+<td>いまいるユーザーと、あとから追加するユーザーも対象になります</td>
+</tr>
+<tr>
+<td><strong>ユーザーを選ぶ</strong></td>
+<td>選んだユーザーだけ。1 回に 100 人まで選べます</td>
+</tr>
+</tbody>
+</table>
+<p>ユーザーを選ぶときは、<strong>ユーザーを探して選ぶ</strong>から選びます。選んだユーザーは下に並び、× で外せます。</p>
+</li>
+<li>
+<p><strong>全員に必須にする</strong>（ユーザーを選んだときは「◯人に必須にする」）を押します。</p>
+</li>
+</ol>
+<!-- 箇条書きを分ける -->
+
+<ul>
+<li><strong>期限</strong>は、設定してから 5 日後で、変えられません。ダイアログに期限の日時が表示されます</li>
+<li>対象のうち多要素認証を設定していない人に、期限を書いたメールが 1 通届きます。メールアドレスが登録されていない人や、メールを送れなかった人がいると、画面にその人の名前が表示されます。その人には直接伝えてください</li>
+<li>すでに必須にしている人を選び直しても、期限は変わりません。期限を延ばしたいときは、必須を外してから設定し直してください</li>
+</ul>
+<p>必須にしていることは、次の場所で確かめられます。</p>
+<ul>
+<li>一覧の<strong>多要素認証</strong>の列 —— 設定していない人に「必須・期限」と日時が表示されます</li>
+<li>組織の全員に必須にしているあいだは、一覧の上に「組織の全員に多要素認証を必須にしています」と期限が表示されます</li>
+<li>ユーザーの詳細の<strong>多要素認証</strong>のカードの「必須」の欄</li>
+</ul>
+<h3 id="必須を外す">必須を外す</h3>
+<ul>
+<li>1 人ぶん —— ユーザーの詳細の<strong>多要素認証</strong>のカードで<strong>必須を外す</strong>を押し、確認で<strong>必須を外す</strong>を押します</li>
+<li>組織の全員ぶん —— 一覧の上の<strong>全員の必須を外す</strong>を押し、確認で<strong>必須を外す</strong>を押します。ユーザーを選んで必須にした人の分は残ります</li>
+</ul>
+<p>必須を外すと、まだ設定していない人は、期限を過ぎてもパスワードだけでログインできるようになります。組織の全員に必須にしているあいだは、特定のユーザーだけを外すことはできません。</p>
+<div class="admonition info">
+<p><strong>多要素認証を必須にする</strong>が一覧に見当たらないときは、お使いの組織ではまだこの操作を使えません。すでに必須にしている分の表示と、必須を外す操作は使えます。</p>
+</div>
+<h2 id="権限を作る編集する">権限を作る・編集する</h2>
+<p>権限は「できること」と「対象範囲」のまとまりです。既存の権限で足りないときに作ります。</p>
+<p><img alt="権限の管理。機能の利用と管理のタブ、権限名・できること・対象範囲・ユーザー数の表" src="../../assets/roles-list.png" /></p>
+<p>権限は 2 種類に分かれています。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>何を決めるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>機能の利用</strong></td>
+<td>コストセンター・アカウント・ご利用明細など、Wave の画面での操作</td>
+</tr>
+<tr>
+<td><strong>管理（ユーザーと権限）</strong></td>
+<td>ユーザーの追加や権限の変更ができるか</td>
+</tr>
+</tbody>
+</table>
+<h3 id="作る">作る</h3>
+<p><img alt="権限を作成の画面。権限名、サービスを選ぶ3枚のカード、できることのチェックリスト、対象範囲" src="../../assets/role-create.png" /></p>
+<ol>
+<li>設定の<strong>権限の管理</strong>で<strong>権限を作成</strong>を押します。</li>
+<li><strong>権限名</strong>（6〜32 文字の英数字とアンダースコア）と<strong>サービス</strong>（機能の利用／ユーザー管理／権限管理）を決めます。サービスはカードから選び、それぞれのカードに何を管理するかが書かれています。どちらも作成後は変更できません。</li>
+<li><strong>できること</strong>を 1 つ以上選びます。<ul>
+<li>「すべての操作（管理者）」を選ぶと、他の選択は不要です。今後追加される操作も自動で含まれます</li>
+<li>ある操作に含まれる操作は自動で有効になり、個別には外せません（理由が併記されます）</li>
+<li>選べる操作の一覧は、下の「機能の利用の『できること』の一覧」を参照してください</li>
+</ul>
+</li>
+<li><strong>対象範囲</strong>を決めます。<strong>すべて</strong>（今後追加されるアカウント・コストセンターも含む）か、<strong>選んだものだけ</strong>。対象範囲を持たない操作（ご利用明細を見る、など）はこの設定の影響を受けません。</li>
+<li><strong>権限を作成</strong>を押します。</li>
+</ol>
+<h3 id="機能の利用のできることの一覧">機能の利用の「できること」の一覧</h3>
+<p>「機能の利用」の権限で選べる「できること」と、それを付けると画面で何が変わるかです。</p>
+<table>
+<thead>
+<tr>
+<th>まとまり</th>
+<th>できること</th>
+<th>画面で変わること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>すべての操作</td>
+<td><strong>すべての操作（管理者）</strong></td>
+<td>すべての画面と操作。IdP 連携の設定もこれが必要です</td>
+</tr>
+<tr>
+<td>コストセンター</td>
+<td><strong>コストセンターの一覧を見る</strong></td>
+<td>サイドバーに<strong>コストセンター</strong>が出て、コストセンターを見られます</td>
+</tr>
+<tr>
+<td>コストセンター</td>
+<td><strong>コストセンターを作成・変更・削除する</strong></td>
+<td>コストセンターの作成と、編集・削除のメニューが出ます。「一覧を見る」も自動で有効になります</td>
+</tr>
+<tr>
+<td>アカウント</td>
+<td><strong>アカウントの一覧を見る</strong></td>
+<td>エクスプローラーと変動要因の入口が出て、コストセンターの画面にアカウントの欄が出ます。「アカウントの通知の設定を見る」も自動で有効になります</td>
+</tr>
+<tr>
+<td>アカウント</td>
+<td><strong>アカウントの通知の設定を見る</strong></td>
+<td>アカウントごとの通知の設定を見られます。アカウントの一覧も見られるので、エクスプローラーと変動要因の入口も出ます</td>
+</tr>
+<tr>
+<td>アカウント</td>
+<td><strong>アカウントの通知の設定を変更する</strong></td>
+<td>アカウントごとの通知（しきい値・宛先）を保存できます。「見る」も自動で有効になります</td>
+</tr>
+<tr>
+<td>タグ</td>
+<td><strong>タグの一覧を見る</strong></td>
+<td>タグで分けている組織では、エクスプローラーと変動要因の入口が出ます</td>
+</tr>
+<tr>
+<td>ご利用明細</td>
+<td><strong>ご利用明細を見る</strong></td>
+<td>ご利用明細（請求書の明細と CSV）を見られます。組織でご利用明細が有効なときだけ表示されます</td>
+</tr>
+<tr>
+<td>個人の設定と通知</td>
+<td><strong>自分のパスワードと通知の設定を変更する</strong></td>
+<td>マイアカウントのパスワードと、通知設定を変更できます。多要素認証は、この権限が無くても本人がマイアカウントから設定できます</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition info">
+<p>「アカウントの一覧を見る」を選んでも、「アカウントの通知の設定を変更する」は自動では付きません。通知の設定を変更させたいときは、それも選んでください。</p>
+</div>
+<h3 id="サポート外の権限">サポート外の権限</h3>
+<p>以前の画面で使われていた権限のうち、次のものは新しい画面ではサポートしていません。新しい画面の見え方は変わらないため、「できること」の一覧には表示されず、付けることも外すこともできません。権限の画面の<strong>サポート外の権限について（ユーザーガイド）</strong>のリンクから、このページを開けます。</p>
+<table>
+<thead>
+<tr>
+<th>以前の画面での名前</th>
+<th>以前の画面で使われていたところ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dashboard Graph</td>
+<td>ダッシュボードのグラフ</td>
+</tr>
+<tr>
+<td>Download All</td>
+<td>レポートの一括ダウンロード</td>
+</tr>
+<tr>
+<td>（表示なし）</td>
+<td>レポートのダウンロード</td>
+</tr>
+<tr>
+<td>Report Filters</td>
+<td>レポートフィルター（新しい画面では廃止）</td>
+</tr>
+<tr>
+<td>Settings › Read Only</td>
+<td>ヘッダーの設定アイコン</td>
+</tr>
+<tr>
+<td>Tags › Read &amp; Write Access</td>
+<td>どの画面でも使われていません</td>
+</tr>
+</tbody>
+</table>
+<p>すでにこれらが付いている権限は、新しい画面で編集して保存してもそのまま残ります。権限の詳細には「この画面では扱わないできることが N 件含まれています」と表示され、ユーザーの<strong>できること</strong>には「ほかに、この画面で扱わない権限（サポート外の権限など）が N 件あります」と表示されます。</p>
+<h3 id="複製する削除する">複製する・削除する</h3>
+<ul>
+<li><strong>複製</strong> —— できることと対象範囲を引き継いだ新しい権限を作ります。元の権限は変わりません。名前を変えたいときもこの方法を使います（権限名は変更できないため）</li>
+<li><strong>削除</strong> —— その権限を持つユーザーの数が表示されます。1 人以上いる場合は、確認のために権限名の入力が必要です。削除すると、その全員からこの権限が外れます</li>
+</ul>
+<h2 id="用語">用語</h2>
+<table>
+<thead>
+<tr>
+<th>画面の表記</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>ユーザーID</strong></td>
+<td>ログインに使う識別子</td>
+</tr>
+<tr>
+<td><strong>ユーザー名</strong></td>
+<td>画面に表示される名前</td>
+</tr>
+<tr>
+<td><strong>権限</strong></td>
+<td>できることと対象範囲のまとまり。ユーザーに割り当てる</td>
+</tr>
+<tr>
+<td><strong>対象範囲</strong></td>
+<td>その権限で操作できるアカウントとコストセンター</td>
+</tr>
+</tbody>
+</table>
+<h2 id="関連">関連</h2>
+<ul>
+<li><a href="../../getting-started/what-is-wave/">Wave でできること</a></li>
+<li><a href="../../tasks/split-cost-by-cost-center/">部門・プロジェクト別にコストを分ける</a></li>
+</ul>
+
+
+
+
+
+
+
+  
+  
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      Copyright &copy; 2024 Alphaus Cloud. All rights reserved.
+    </div>
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../../..", "features": ["navigation.tabs", "navigation.sections"], "search": "../../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
