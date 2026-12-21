@@ -131,7 +131,7 @@
       "path": "/alerts",
       "waitFor": "[data-testid=alerts-row-alert-1]",
       "selector": "[data-testid=alerts-screen]",
-      "alt": "アラートのページ。種類・対象・条件・通知先・状態の一覧"
+      "alt": "通知のページ。種類・対象・条件・通知先・状態の一覧"
     },
     {
       "file": "assets/budget-edit.png",
