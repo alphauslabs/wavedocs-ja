@@ -311,15 +311,15 @@
       }
     },
     {
-      "target": "preferences",
-      "selector": "[data-testid=preferences-page]",
+      "target": "usage-reports",
+      "selector": "[data-testid=alerts-screen]",
       "settleMs": 1000,
       "file": "assets/notification-channels.png",
-      "path": "/?screen=/preferences/notification",
-      "waitFor": "text=チャネル追加",
-      "alt": "通知設定。通知の全体スイッチと、宛先（チャネル）の一覧",
+      "path": "/alerts?tab=channels",
+      "waitFor": "text=通知先を追加",
+      "alt": "通知のページの「通知先」タブ。組織全体の通知のスイッチと、通知先の一覧",
       "viewport": {
-        "height": 1200
+        "height": 700
       }
     },
     {
