@@ -317,7 +317,7 @@
       "file": "assets/notification-channels.png",
       "path": "/alerts?tab=channels",
       "waitFor": "text=通知先を追加",
-      "alt": "通知のページの「通知先」タブ。組織全体の通知のスイッチと、通知先の一覧",
+      "alt": "通知のページの「通知先」タブ。右上の「通知を有効にする」のスイッチと、通知先の一覧",
       "viewport": {
         "height": 700
       }
