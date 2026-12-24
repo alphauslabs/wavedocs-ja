@@ -22,5 +22,5 @@ Wave には「管理者」という決まった役割はありません。どの
 
 ## 通知と外部連携
 
-* [通知の宛先を登録する](set-notification-destinations.md) —— テナント全体の通知スイッチと、Eメール・Slack・MS Teams の宛先
+* [通知の宛先を登録する](set-notification-destinations.md) —— Eメール・Slack・MS Teams の宛先
 * [API トークンを発行して外部から使う](use-api-tokens.md) —— Client ID と Client Secret の発行・削除
